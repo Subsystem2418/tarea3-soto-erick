@@ -15,6 +15,8 @@ import java.util.List;
 @RequestMapping("/api/prestamos")
 public class PrestamoController {
 
+    private static final String MENSAJE_VALIDO = "Préstamo validado correctamente";
+
     private final PrestamoValidator validator;
 
     public PrestamoController(PrestamoValidator validator) {
@@ -28,13 +30,12 @@ public class PrestamoController {
         String timestamp = Instant.now().truncatedTo(ChronoUnit.SECONDS).toString();
 
         if (errores.isEmpty()) {
-            return ResponseEntity.ok(new RespuestaValidacion(true, "Préstamo validado correctamente", null, timestamp));
+            return ResponseEntity.ok(new RespuestaValidacion(true, MENSAJE_VALIDO, null, timestamp));
         }
+
         RespuestaValidacion respuesta = new RespuestaValidacion(false, null, errores, timestamp);
         // Solo el error de cantidad de campos responde 400; el resto de errores va con 200
-        if (errores.get(0).campo().equals("cadena")) {
-            return ResponseEntity.badRequest().body(respuesta);
-        }
-        return ResponseEntity.ok(respuesta);
+        boolean errorDeCadena = errores.get(0).campo().equals(PrestamoValidator.CAMPO_CADENA);
+        return errorDeCadena ? ResponseEntity.badRequest().body(respuesta) : ResponseEntity.ok(respuesta);
     }
 }
