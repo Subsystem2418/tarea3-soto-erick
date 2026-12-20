@@ -78,6 +78,11 @@ class PrestamoValidatorTest {
     }
 
     @Test
+    void rutConDigitoCeroEsValido() {
+        assertTrue(validar("INF-0042", "19.876.543-0", "estudiante", "2026-11-10", "2026-11-17").isEmpty());
+    }
+
+    @Test
     void rutSinPuntosEsInvalido() {
         assertUnError(validar("INF-0042", "20345678-6", "estudiante", "2026-11-10", "2026-11-17"),
                 "rut_usuario", "Formato de RUT no válido");
