@@ -67,4 +67,14 @@ class PrestamoControllerTest {
                 .andExpect(jsonPath("$.errores[0].campo").value("cadena"))
                 .andExpect(jsonPath("$.errores[0].mensaje").value("La cadena debe contener exactamente 5 campos"));
     }
+
+    @Test
+    void solicitudSinCampoCadenaResponde400() throws Exception {
+        mockMvc.perform(post("/api/prestamos/validar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.valido").value(false))
+                .andExpect(jsonPath("$.errores[0].campo").value("cadena"));
+    }
 }
