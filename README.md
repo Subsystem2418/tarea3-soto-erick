@@ -1,25 +1,28 @@
-# Tarea 3 - Ingeniería de Software
-
-Validación de solicitudes de préstamo para la Biblioteca Central de la Universidad de La Frontera.
-
-- **Estudiante:** Erick Soto
+- **Nombre:** Erick Soto
 - **Usuario GitHub:** Subsystem2418
 
-## Requisitos
-
-- Java 21
-- Maven 3.9+
-
-## Cómo ejecutar
+## Ejemplo de llamada con curl
 
 ```bash
-mvn spring-boot:run
+curl -X POST http://localhost:8080/api/prestamos/validar \
+  -H "Content-Type: application/json" \
+  -d '{"cadena": "INF-0042,20.345.678-6,estudiante,2026-11-10,2026-11-17"}'
 ```
 
-La API queda disponible en `http://localhost:8080`.
+## Informe SonarQube
 
-## Pruebas
+### Tabla 1
 
-```bash
-mvn test
-```
+| Métrica | Antes | Después |
+|---|---|---|
+| Bugs | 0 | 0 |
+| Vulnerabilidades | 0 | 0 |
+| Cobertura | 94,2% | 96,4% |
+| Code Smells | 0 | 0 |
+
+### Tabla 2
+
+| Commit | Problema reportado por SonarQube | Cambio realizado |
+|---|---|---|
+| bd8d56e | Línea sin cobertura en PrestamoValidator: el caso en que el dígito verificador es 0 | Se agregó una prueba con el RUT 19.876.543-0 |
+| 30c89d8 | Línea sin cobertura en PrestamoController: solicitud sin el campo `cadena` | Se agregó una prueba que envía `{}` y espera HTTP 400 |
